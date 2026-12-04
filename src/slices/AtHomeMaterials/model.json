@@ -1,0 +1,94 @@
+{
+  "id": "at_home_materials",
+  "type": "SharedSlice",
+  "name": "AtHomeMaterials",
+  "description": "Qualification buttons and YouTube video player with playlist",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Qualification buttons and YouTube video player with playlist",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          }
+        },
+        "buttons": {
+          "type": "Group",
+          "config": {
+            "label": "Buttons",
+            "repeat": true,
+            "fields": {
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Label",
+                  "placeholder": ""
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Link (web, document or PDF in media)",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "select": null
+                }
+              },
+              "primary": {
+                "type": "Boolean",
+                "config": {
+                  "label": "Primary style",
+                  "default_value": false
+                }
+              }
+            }
+          }
+        },
+        "videos_title": {
+          "type": "Text",
+          "config": {
+            "label": "Videos list title",
+            "placeholder": ""
+          }
+        },
+        "videos": {
+          "type": "Group",
+          "config": {
+            "label": "Videos",
+            "repeat": true,
+            "fields": {
+              "video": {
+                "type": "Embed",
+                "config": {
+                  "label": "YouTube video",
+                  "placeholder": ""
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "description": {
+                "type": "Text",
+                "config": {
+                  "label": "Description",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

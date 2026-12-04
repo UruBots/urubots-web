@@ -1,0 +1,69 @@
+{
+  "id": "at_home_platform",
+  "type": "SharedSlice",
+  "name": "AtHomePlatform",
+  "description": "Robot platform specs and safety note",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Robot platform specs and safety note",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          }
+        },
+        "intro": {
+          "type": "Text",
+          "config": {
+            "label": "Intro",
+            "placeholder": ""
+          }
+        },
+        "sections": {
+          "type": "Group",
+          "config": {
+            "label": "Sections",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "body": {
+                "type": "Text",
+                "config": {
+                  "label": "Body",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        },
+        "note_title": {
+          "type": "Text",
+          "config": {
+            "label": "Safety note title",
+            "placeholder": ""
+          }
+        },
+        "note_body": {
+          "type": "Text",
+          "config": {
+            "label": "Safety note body",
+            "placeholder": ""
+          }
+        }
+      }
+    }
+  ]
+}

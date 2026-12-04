@@ -1,0 +1,163 @@
+{
+  "id": "at_home_achievements",
+  "type": "SharedSlice",
+  "name": "AtHomeAchievements",
+  "description": "Competition history and relevant publications",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Competition history and relevant publications",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          }
+        },
+        "robocup_title": {
+          "type": "Text",
+          "config": {
+            "label": "RoboCup participations title",
+            "placeholder": ""
+          }
+        },
+        "robocup": {
+          "type": "Group",
+          "config": {
+            "label": "RoboCup participations",
+            "repeat": true,
+            "fields": {
+              "year": {
+                "type": "Text",
+                "config": {
+                  "label": "Year",
+                  "placeholder": ""
+                }
+              },
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "Text",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        },
+        "tournaments_title": {
+          "type": "Text",
+          "config": {
+            "label": "Tournaments title",
+            "placeholder": ""
+          }
+        },
+        "tournaments": {
+          "type": "Group",
+          "config": {
+            "label": "Tournaments",
+            "repeat": true,
+            "fields": {
+              "year": {
+                "type": "Text",
+                "config": {
+                  "label": "Year",
+                  "placeholder": ""
+                }
+              },
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "Text",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        },
+        "history_label": {
+          "type": "Text",
+          "config": {
+            "label": "Competition history link label",
+            "placeholder": ""
+          }
+        },
+        "history_link": {
+          "type": "Link",
+          "config": {
+            "label": "Competition history link",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "select": null
+          }
+        },
+        "publications_title": {
+          "type": "Text",
+          "config": {
+            "label": "Publications title",
+            "placeholder": ""
+          }
+        },
+        "publications": {
+          "type": "Group",
+          "config": {
+            "label": "Publications",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "meta": {
+                "type": "Text",
+                "config": {
+                  "label": "Authors · venue · year",
+                  "placeholder": ""
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "PDF / DOI link",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "select": null
+                }
+              },
+              "link_label": {
+                "type": "Text",
+                "config": {
+                  "label": "Button label (PDF, DOI)",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        },
+        "all_publications_label": {
+          "type": "Text",
+          "config": {
+            "label": "All publications link label",
+            "placeholder": ""
+          }
+        },
+        "all_publications_link": {
+          "type": "Link",
+          "config": {
+            "label": "All publications link",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "select": null
+          }
+        }
+      }
+    }
+  ]
+}

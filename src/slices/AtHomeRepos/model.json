@@ -1,0 +1,94 @@
+{
+  "id": "at_home_repos",
+  "type": "SharedSlice",
+  "name": "AtHomeRepos",
+  "description": "Open-source repositories and packages",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Open-source repositories and packages",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          }
+        },
+        "repos": {
+          "type": "Group",
+          "config": {
+            "label": "Repositories",
+            "repeat": true,
+            "fields": {
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Name (owner/repo)",
+                  "placeholder": ""
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Link",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "select": null
+                }
+              },
+              "badge": {
+                "type": "Text",
+                "config": {
+                  "label": "Badge (e.g. MAIN REPOSITORY · APACHE-2.0)",
+                  "placeholder": ""
+                }
+              },
+              "description": {
+                "type": "Text",
+                "config": {
+                  "label": "Description",
+                  "placeholder": ""
+                }
+              },
+              "featured": {
+                "type": "Boolean",
+                "config": {
+                  "label": "Featured",
+                  "default_value": false
+                }
+              }
+            }
+          }
+        },
+        "packages_title": {
+          "type": "Text",
+          "config": {
+            "label": "Packages title",
+            "placeholder": ""
+          }
+        },
+        "packages": {
+          "type": "Group",
+          "config": {
+            "label": "Packages",
+            "repeat": true,
+            "fields": {
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Package",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -73,4 +73,8 @@ export const routes: prismic.ClientConfig['routes'] = [
     type: 'donations',
     path: '/:lang/:uid',
   },
+  {
+    type: 'athome',
+    path: '/:lang/athome',
+  },
 ];
