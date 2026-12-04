@@ -106,6 +106,53 @@ interface AboutDocumentData {
  */
 export type AboutDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<AboutDocumentData>, "about", Lang>;
 
+type AthomeDocumentDataSlicesSlice = AtHomeHeroSlice | AtHomeMaterialsSlice | AtHomeGallerySlice | AtHomePlatformSlice | AtHomeAchievementsSlice | AtHomeReposSlice | AtHomeTeamSlice
+
+/**
+ * Content for RoboCup@Home documents
+ */
+interface AthomeDocumentData {
+	/**
+	 * Slice Zone field in *RoboCup@Home*
+	 *
+	 * - **API ID Path**: athome.slices[]
+	 * - **Tab**: Main
+	 */
+	slices: prismic.SliceZone<AthomeDocumentDataSlicesSlice>;/**
+	 * Meta Title field in *RoboCup@Home*
+	 *
+	 * - **API ID Path**: athome.meta_title
+	 * - **Tab**: SEO & Metadata
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *RoboCup@Home*
+	 *
+	 * - **API ID Path**: athome.meta_description
+	 * - **Tab**: SEO & Metadata
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *RoboCup@Home*
+	 *
+	 * - **API ID Path**: athome.meta_image
+	 * - **Tab**: SEO & Metadata
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * RoboCup@Home document from Prismic
+ *
+ * - **API ID**: `athome`
+ * - **Repeatable**: `true`
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type AthomeDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<AthomeDocumentData>, "athome", Lang>;
+
 type AwardDocumentDataSlicesSlice = SectionImageRightSlice | SectionImageLeftSlice | HeroSlice | TrophiesSlice
 
 /**
@@ -1205,7 +1252,7 @@ interface UrucupDocumentData {
  */
 export type UrucupDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<UrucupDocumentData>, "urucup", Lang>;
 
-export type AllDocumentTypes = AboutDocument | AwardDocument | BlogDocument | BlogpostDocument | CompetitionDocument | ContactDocument | DonationsDocument | GalleryDocument | HomepageDocument | MenuDocument | PublicationDocument | ResearchDocument | TabsDocument | TeamDocument | UrucupDocument;
+export type AllDocumentTypes = AboutDocument | AthomeDocument | AwardDocument | BlogDocument | BlogpostDocument | CompetitionDocument | ContactDocument | DonationsDocument | GalleryDocument | HomepageDocument | MenuDocument | PublicationDocument | ResearchDocument | TabsDocument | TeamDocument | UrucupDocument;
 
 /**
  * Primary content in *About → Default → Primary*
@@ -2398,6 +2445,839 @@ type TrophiesSliceVariation = TrophiesSliceDefault
  */
 export type TrophiesSlice = prismic.SharedSlice<"trophies", TrophiesSliceVariation>;
 
+/**
+ * Primary content in *AtHomeHero → Default → Primary*
+ */
+export interface AtHomeHeroSliceDefaultPrimary {
+	/**
+	 * Eyebrow (league / year) field in *AtHomeHero → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_hero.default.primary.eyebrow
+	 */
+	eyebrow: prismic.KeyTextField;
+	
+	/**
+	 * Title (robot name) field in *AtHomeHero → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_hero.default.primary.title
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Description field in *AtHomeHero → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_hero.default.primary.description
+	 */
+	description: prismic.KeyTextField;
+	
+	/**
+	 * Target event line field in *AtHomeHero → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_hero.default.primary.event
+	 */
+	event: prismic.KeyTextField;
+	
+	/**
+	 * Robot photo field in *AtHomeHero → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_hero.default.primary.image
+	 */
+	image: prismic.ImageField<never>;
+	
+}
+
+/**
+ * Default variation for AtHomeHero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: RoboCup@Home page header with robot photo
+ */
+export type AtHomeHeroSliceDefault = prismic.SharedSliceVariation<"default", Simplify<AtHomeHeroSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *AtHomeHero*
+ */
+type AtHomeHeroSliceVariation = AtHomeHeroSliceDefault
+
+/**
+ * AtHomeHero Shared Slice
+ *
+ * - **API ID**: `at_home_hero`
+ * - **Description**: RoboCup@Home page header with robot photo
+ */
+export type AtHomeHeroSlice = prismic.SharedSlice<"at_home_hero", AtHomeHeroSliceVariation>;
+
+/**
+ * Item in *AtHomeMaterials → Default → Primary → Buttons*
+ */
+export interface AtHomeMaterialsSliceDefaultPrimaryButtonsItem {
+	/**
+	 * Label field in *AtHomeMaterials → Default → Primary → Buttons*
+	 *
+	 * - **API ID Path**: at_home_materials.default.primary.buttons[].label
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Link (web, document or PDF in media) field in *AtHomeMaterials → Default → Primary → Buttons*
+	 *
+	 * - **API ID Path**: at_home_materials.default.primary.buttons[].link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Primary style field in *AtHomeMaterials → Default → Primary → Buttons*
+	 *
+	 * - **API ID Path**: at_home_materials.default.primary.buttons[].primary
+	 */
+	primary: prismic.BooleanField;
+	
+}
+
+/**
+ * Item in *AtHomeMaterials → Default → Primary → Videos*
+ */
+export interface AtHomeMaterialsSliceDefaultPrimaryVideosItem {
+	/**
+	 * YouTube video field in *AtHomeMaterials → Default → Primary → Videos*
+	 *
+	 * - **API ID Path**: at_home_materials.default.primary.videos[].video
+	 */
+	video: prismic.EmbedField;
+	
+	/**
+	 * Title field in *AtHomeMaterials → Default → Primary → Videos*
+	 *
+	 * - **API ID Path**: at_home_materials.default.primary.videos[].title
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Description field in *AtHomeMaterials → Default → Primary → Videos*
+	 *
+	 * - **API ID Path**: at_home_materials.default.primary.videos[].description
+	 */
+	description: prismic.KeyTextField;
+	
+}
+
+/**
+ * Primary content in *AtHomeMaterials → Default → Primary*
+ */
+export interface AtHomeMaterialsSliceDefaultPrimary {
+	/**
+	 * Title field in *AtHomeMaterials → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_materials.default.primary.title
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Buttons field in *AtHomeMaterials → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_materials.default.primary.buttons
+	 */
+	buttons: prismic.GroupField<Simplify<AtHomeMaterialsSliceDefaultPrimaryButtonsItem>>;
+	
+	/**
+	 * Videos list title field in *AtHomeMaterials → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_materials.default.primary.videos_title
+	 */
+	videos_title: prismic.KeyTextField;
+	
+	/**
+	 * Videos field in *AtHomeMaterials → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_materials.default.primary.videos
+	 */
+	videos: prismic.GroupField<Simplify<AtHomeMaterialsSliceDefaultPrimaryVideosItem>>;
+	
+}
+
+/**
+ * Default variation for AtHomeMaterials Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Qualification buttons and YouTube video player with playlist
+ */
+export type AtHomeMaterialsSliceDefault = prismic.SharedSliceVariation<"default", Simplify<AtHomeMaterialsSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *AtHomeMaterials*
+ */
+type AtHomeMaterialsSliceVariation = AtHomeMaterialsSliceDefault
+
+/**
+ * AtHomeMaterials Shared Slice
+ *
+ * - **API ID**: `at_home_materials`
+ * - **Description**: Qualification buttons and YouTube video player with playlist
+ */
+export type AtHomeMaterialsSlice = prismic.SharedSlice<"at_home_materials", AtHomeMaterialsSliceVariation>;
+
+/**
+ * Item in *AtHomeGallery → Default → Primary → Photos*
+ */
+export interface AtHomeGallerySliceDefaultPrimaryPhotosItem {
+	/**
+	 * Photo (set the alt text) field in *AtHomeGallery → Default → Primary → Photos*
+	 *
+	 * - **API ID Path**: at_home_gallery.default.primary.photos[].image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Caption field in *AtHomeGallery → Default → Primary → Photos*
+	 *
+	 * - **API ID Path**: at_home_gallery.default.primary.photos[].caption
+	 */
+	caption: prismic.KeyTextField;
+	
+}
+
+/**
+ * Primary content in *AtHomeGallery → Default → Primary*
+ */
+export interface AtHomeGallerySliceDefaultPrimary {
+	/**
+	 * Title field in *AtHomeGallery → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_gallery.default.primary.title
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Photos field in *AtHomeGallery → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_gallery.default.primary.photos
+	 */
+	photos: prismic.GroupField<Simplify<AtHomeGallerySliceDefaultPrimaryPhotosItem>>;
+	
+}
+
+/**
+ * Default variation for AtHomeGallery Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Robot photo slider with thumbnails
+ */
+export type AtHomeGallerySliceDefault = prismic.SharedSliceVariation<"default", Simplify<AtHomeGallerySliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *AtHomeGallery*
+ */
+type AtHomeGallerySliceVariation = AtHomeGallerySliceDefault
+
+/**
+ * AtHomeGallery Shared Slice
+ *
+ * - **API ID**: `at_home_gallery`
+ * - **Description**: Robot photo slider with thumbnails
+ */
+export type AtHomeGallerySlice = prismic.SharedSlice<"at_home_gallery", AtHomeGallerySliceVariation>;
+
+/**
+ * Item in *AtHomePlatform → Default → Primary → Sections*
+ */
+export interface AtHomePlatformSliceDefaultPrimarySectionsItem {
+	/**
+	 * Title field in *AtHomePlatform → Default → Primary → Sections*
+	 *
+	 * - **API ID Path**: at_home_platform.default.primary.sections[].title
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Body field in *AtHomePlatform → Default → Primary → Sections*
+	 *
+	 * - **API ID Path**: at_home_platform.default.primary.sections[].body
+	 */
+	body: prismic.KeyTextField;
+	
+}
+
+/**
+ * Primary content in *AtHomePlatform → Default → Primary*
+ */
+export interface AtHomePlatformSliceDefaultPrimary {
+	/**
+	 * Title field in *AtHomePlatform → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_platform.default.primary.title
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Intro field in *AtHomePlatform → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_platform.default.primary.intro
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Sections field in *AtHomePlatform → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_platform.default.primary.sections
+	 */
+	sections: prismic.GroupField<Simplify<AtHomePlatformSliceDefaultPrimarySectionsItem>>;
+	
+	/**
+	 * Safety note title field in *AtHomePlatform → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_platform.default.primary.note_title
+	 */
+	note_title: prismic.KeyTextField;
+	
+	/**
+	 * Safety note body field in *AtHomePlatform → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_platform.default.primary.note_body
+	 */
+	note_body: prismic.KeyTextField;
+	
+}
+
+/**
+ * Default variation for AtHomePlatform Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Robot platform specs and safety note
+ */
+export type AtHomePlatformSliceDefault = prismic.SharedSliceVariation<"default", Simplify<AtHomePlatformSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *AtHomePlatform*
+ */
+type AtHomePlatformSliceVariation = AtHomePlatformSliceDefault
+
+/**
+ * AtHomePlatform Shared Slice
+ *
+ * - **API ID**: `at_home_platform`
+ * - **Description**: Robot platform specs and safety note
+ */
+export type AtHomePlatformSlice = prismic.SharedSlice<"at_home_platform", AtHomePlatformSliceVariation>;
+
+/**
+ * Item in *AtHomeAchievements → Default → Primary → RoboCup participations*
+ */
+export interface AtHomeAchievementsSliceDefaultPrimaryRobocupItem {
+	/**
+	 * Year field in *AtHomeAchievements → Default → Primary → RoboCup participations*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.robocup[].year
+	 */
+	year: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *AtHomeAchievements → Default → Primary → RoboCup participations*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.robocup[].text
+	 */
+	text: prismic.KeyTextField;
+	
+}
+
+/**
+ * Item in *AtHomeAchievements → Default → Primary → Tournaments*
+ */
+export interface AtHomeAchievementsSliceDefaultPrimaryTournamentsItem {
+	/**
+	 * Year field in *AtHomeAchievements → Default → Primary → Tournaments*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.tournaments[].year
+	 */
+	year: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *AtHomeAchievements → Default → Primary → Tournaments*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.tournaments[].text
+	 */
+	text: prismic.KeyTextField;
+	
+}
+
+/**
+ * Item in *AtHomeAchievements → Default → Primary → Publications*
+ */
+export interface AtHomeAchievementsSliceDefaultPrimaryPublicationsItem {
+	/**
+	 * Title field in *AtHomeAchievements → Default → Primary → Publications*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.publications[].title
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Authors · venue · year field in *AtHomeAchievements → Default → Primary → Publications*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.publications[].meta
+	 */
+	meta: prismic.KeyTextField;
+	
+	/**
+	 * PDF / DOI link field in *AtHomeAchievements → Default → Primary → Publications*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.publications[].link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Button label (PDF, DOI) field in *AtHomeAchievements → Default → Primary → Publications*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.publications[].link_label
+	 */
+	link_label: prismic.KeyTextField;
+	
+}
+
+/**
+ * Primary content in *AtHomeAchievements → Default → Primary*
+ */
+export interface AtHomeAchievementsSliceDefaultPrimary {
+	/**
+	 * Title field in *AtHomeAchievements → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.title
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * RoboCup participations title field in *AtHomeAchievements → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.robocup_title
+	 */
+	robocup_title: prismic.KeyTextField;
+	
+	/**
+	 * RoboCup participations field in *AtHomeAchievements → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.robocup
+	 */
+	robocup: prismic.GroupField<Simplify<AtHomeAchievementsSliceDefaultPrimaryRobocupItem>>;
+	
+	/**
+	 * Tournaments title field in *AtHomeAchievements → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.tournaments_title
+	 */
+	tournaments_title: prismic.KeyTextField;
+	
+	/**
+	 * Tournaments field in *AtHomeAchievements → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.tournaments
+	 */
+	tournaments: prismic.GroupField<Simplify<AtHomeAchievementsSliceDefaultPrimaryTournamentsItem>>;
+	
+	/**
+	 * Competition history link label field in *AtHomeAchievements → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.history_label
+	 */
+	history_label: prismic.KeyTextField;
+	
+	/**
+	 * Competition history link field in *AtHomeAchievements → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.history_link
+	 */
+	history_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Publications title field in *AtHomeAchievements → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.publications_title
+	 */
+	publications_title: prismic.KeyTextField;
+	
+	/**
+	 * Publications field in *AtHomeAchievements → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.publications
+	 */
+	publications: prismic.GroupField<Simplify<AtHomeAchievementsSliceDefaultPrimaryPublicationsItem>>;
+	
+	/**
+	 * All publications link label field in *AtHomeAchievements → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.all_publications_label
+	 */
+	all_publications_label: prismic.KeyTextField;
+	
+	/**
+	 * All publications link field in *AtHomeAchievements → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_achievements.default.primary.all_publications_link
+	 */
+	all_publications_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+}
+
+/**
+ * Default variation for AtHomeAchievements Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Competition history and relevant publications
+ */
+export type AtHomeAchievementsSliceDefault = prismic.SharedSliceVariation<"default", Simplify<AtHomeAchievementsSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *AtHomeAchievements*
+ */
+type AtHomeAchievementsSliceVariation = AtHomeAchievementsSliceDefault
+
+/**
+ * AtHomeAchievements Shared Slice
+ *
+ * - **API ID**: `at_home_achievements`
+ * - **Description**: Competition history and relevant publications
+ */
+export type AtHomeAchievementsSlice = prismic.SharedSlice<"at_home_achievements", AtHomeAchievementsSliceVariation>;
+
+/**
+ * Item in *AtHomeRepos → Default → Primary → Repositories*
+ */
+export interface AtHomeReposSliceDefaultPrimaryReposItem {
+	/**
+	 * Name (owner/repo) field in *AtHomeRepos → Default → Primary → Repositories*
+	 *
+	 * - **API ID Path**: at_home_repos.default.primary.repos[].name
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Link field in *AtHomeRepos → Default → Primary → Repositories*
+	 *
+	 * - **API ID Path**: at_home_repos.default.primary.repos[].link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Badge (e.g. MAIN REPOSITORY · APACHE-2.0) field in *AtHomeRepos → Default → Primary → Repositories*
+	 *
+	 * - **API ID Path**: at_home_repos.default.primary.repos[].badge
+	 */
+	badge: prismic.KeyTextField;
+	
+	/**
+	 * Description field in *AtHomeRepos → Default → Primary → Repositories*
+	 *
+	 * - **API ID Path**: at_home_repos.default.primary.repos[].description
+	 */
+	description: prismic.KeyTextField;
+	
+	/**
+	 * Featured field in *AtHomeRepos → Default → Primary → Repositories*
+	 *
+	 * - **API ID Path**: at_home_repos.default.primary.repos[].featured
+	 */
+	featured: prismic.BooleanField;
+	
+}
+
+/**
+ * Item in *AtHomeRepos → Default → Primary → Packages*
+ */
+export interface AtHomeReposSliceDefaultPrimaryPackagesItem {
+	/**
+	 * Package field in *AtHomeRepos → Default → Primary → Packages*
+	 *
+	 * - **API ID Path**: at_home_repos.default.primary.packages[].name
+	 */
+	name: prismic.KeyTextField;
+	
+}
+
+/**
+ * Primary content in *AtHomeRepos → Default → Primary*
+ */
+export interface AtHomeReposSliceDefaultPrimary {
+	/**
+	 * Title field in *AtHomeRepos → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_repos.default.primary.title
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Repositories field in *AtHomeRepos → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_repos.default.primary.repos
+	 */
+	repos: prismic.GroupField<Simplify<AtHomeReposSliceDefaultPrimaryReposItem>>;
+	
+	/**
+	 * Packages title field in *AtHomeRepos → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_repos.default.primary.packages_title
+	 */
+	packages_title: prismic.KeyTextField;
+	
+	/**
+	 * Packages field in *AtHomeRepos → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_repos.default.primary.packages
+	 */
+	packages: prismic.GroupField<Simplify<AtHomeReposSliceDefaultPrimaryPackagesItem>>;
+	
+}
+
+/**
+ * Default variation for AtHomeRepos Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Open-source repositories and packages
+ */
+export type AtHomeReposSliceDefault = prismic.SharedSliceVariation<"default", Simplify<AtHomeReposSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *AtHomeRepos*
+ */
+type AtHomeReposSliceVariation = AtHomeReposSliceDefault
+
+/**
+ * AtHomeRepos Shared Slice
+ *
+ * - **API ID**: `at_home_repos`
+ * - **Description**: Open-source repositories and packages
+ */
+export type AtHomeReposSlice = prismic.SharedSlice<"at_home_repos", AtHomeReposSliceVariation>;
+
+/**
+ * Item in *AtHomeTeam → Default → Primary → Key roles*
+ */
+export interface AtHomeTeamSliceDefaultPrimaryRolesItem {
+	/**
+	 * Role label field in *AtHomeTeam → Default → Primary → Key roles*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.roles[].label
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Name field in *AtHomeTeam → Default → Primary → Key roles*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.roles[].name
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Profile link field in *AtHomeTeam → Default → Primary → Key roles*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.roles[].link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Email field in *AtHomeTeam → Default → Primary → Key roles*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.roles[].email
+	 */
+	email: prismic.KeyTextField;
+	
+}
+
+/**
+ * Item in *AtHomeTeam → Default → Primary → Faculty*
+ */
+export interface AtHomeTeamSliceDefaultPrimaryFacultyItem {
+	/**
+	 * Name field in *AtHomeTeam → Default → Primary → Faculty*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.faculty[].name
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Role field in *AtHomeTeam → Default → Primary → Faculty*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.faculty[].role
+	 */
+	role: prismic.KeyTextField;
+	
+	/**
+	 * Profile link field in *AtHomeTeam → Default → Primary → Faculty*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.faculty[].link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+}
+
+/**
+ * Item in *AtHomeTeam → Default → Primary → Co-leaders*
+ */
+export interface AtHomeTeamSliceDefaultPrimaryCoLeadersItem {
+	/**
+	 * Name field in *AtHomeTeam → Default → Primary → Co-leaders*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.co_leaders[].name
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Role field in *AtHomeTeam → Default → Primary → Co-leaders*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.co_leaders[].role
+	 */
+	role: prismic.KeyTextField;
+	
+	/**
+	 * Profile link field in *AtHomeTeam → Default → Primary → Co-leaders*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.co_leaders[].link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+}
+
+/**
+ * Item in *AtHomeTeam → Default → Primary → Members*
+ */
+export interface AtHomeTeamSliceDefaultPrimaryMembersItem {
+	/**
+	 * Area (members are grouped by it) field in *AtHomeTeam → Default → Primary → Members*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.members[].area
+	 */
+	area: prismic.KeyTextField;
+	
+	/**
+	 * Name field in *AtHomeTeam → Default → Primary → Members*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.members[].name
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Role field in *AtHomeTeam → Default → Primary → Members*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.members[].role
+	 */
+	role: prismic.KeyTextField;
+	
+	/**
+	 * Profile link field in *AtHomeTeam → Default → Primary → Members*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.members[].link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+}
+
+/**
+ * Item in *AtHomeTeam → Default → Primary → Contact emails*
+ */
+export interface AtHomeTeamSliceDefaultPrimaryContactEmailsItem {
+	/**
+	 * Email field in *AtHomeTeam → Default → Primary → Contact emails*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.contact_emails[].email
+	 */
+	email: prismic.KeyTextField;
+	
+}
+
+/**
+ * Primary content in *AtHomeTeam → Default → Primary*
+ */
+export interface AtHomeTeamSliceDefaultPrimary {
+	/**
+	 * Title field in *AtHomeTeam → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.title
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Key roles field in *AtHomeTeam → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.roles
+	 */
+	roles: prismic.GroupField<Simplify<AtHomeTeamSliceDefaultPrimaryRolesItem>>;
+	
+	/**
+	 * Faculty title field in *AtHomeTeam → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.faculty_title
+	 */
+	faculty_title: prismic.KeyTextField;
+	
+	/**
+	 * Faculty field in *AtHomeTeam → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.faculty
+	 */
+	faculty: prismic.GroupField<Simplify<AtHomeTeamSliceDefaultPrimaryFacultyItem>>;
+	
+	/**
+	 * Co-leader title field in *AtHomeTeam → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.co_leader_title
+	 */
+	co_leader_title: prismic.KeyTextField;
+	
+	/**
+	 * Co-leaders field in *AtHomeTeam → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.co_leaders
+	 */
+	co_leaders: prismic.GroupField<Simplify<AtHomeTeamSliceDefaultPrimaryCoLeadersItem>>;
+	
+	/**
+	 * Members title field in *AtHomeTeam → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.members_title
+	 */
+	members_title: prismic.KeyTextField;
+	
+	/**
+	 * Members field in *AtHomeTeam → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.members
+	 */
+	members: prismic.GroupField<Simplify<AtHomeTeamSliceDefaultPrimaryMembersItem>>;
+	
+	/**
+	 * Contact label field in *AtHomeTeam → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.contact_label
+	 */
+	contact_label: prismic.KeyTextField;
+	
+	/**
+	 * Contact emails field in *AtHomeTeam → Default → Primary*
+	 *
+	 * - **API ID Path**: at_home_team.default.primary.contact_emails
+	 */
+	contact_emails: prismic.GroupField<Simplify<AtHomeTeamSliceDefaultPrimaryContactEmailsItem>>;
+	
+}
+
+/**
+ * Default variation for AtHomeTeam Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Team roles, faculty, co-leader and members by area
+ */
+export type AtHomeTeamSliceDefault = prismic.SharedSliceVariation<"default", Simplify<AtHomeTeamSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *AtHomeTeam*
+ */
+type AtHomeTeamSliceVariation = AtHomeTeamSliceDefault
+
+/**
+ * AtHomeTeam Shared Slice
+ *
+ * - **API ID**: `at_home_team`
+ * - **Description**: Team roles, faculty, co-leader and members by area
+ */
+export type AtHomeTeamSlice = prismic.SharedSlice<"at_home_team", AtHomeTeamSliceVariation>;
+
 declare module "@prismicio/client" {
 	interface CreateClient {
 		(repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client<AllDocumentTypes>;
@@ -2416,6 +3296,51 @@ declare module "@prismicio/client" {
 			AboutDocument,
 			AboutDocumentData,
 			AboutDocumentDataSlicesSlice,
+			AthomeDocument,
+			AthomeDocumentData,
+			AthomeDocumentDataSlicesSlice,
+			AtHomeHeroSliceDefaultPrimary,
+			AtHomeHeroSliceVariation,
+			AtHomeHeroSliceDefault,
+			AtHomeHeroSlice,
+			AtHomeMaterialsSliceDefaultPrimaryButtonsItem,
+			AtHomeMaterialsSliceDefaultPrimaryVideosItem,
+			AtHomeMaterialsSliceDefaultPrimary,
+			AtHomeMaterialsSliceVariation,
+			AtHomeMaterialsSliceDefault,
+			AtHomeMaterialsSlice,
+			AtHomeGallerySliceDefaultPrimaryPhotosItem,
+			AtHomeGallerySliceDefaultPrimary,
+			AtHomeGallerySliceVariation,
+			AtHomeGallerySliceDefault,
+			AtHomeGallerySlice,
+			AtHomePlatformSliceDefaultPrimarySectionsItem,
+			AtHomePlatformSliceDefaultPrimary,
+			AtHomePlatformSliceVariation,
+			AtHomePlatformSliceDefault,
+			AtHomePlatformSlice,
+			AtHomeAchievementsSliceDefaultPrimaryRobocupItem,
+			AtHomeAchievementsSliceDefaultPrimaryTournamentsItem,
+			AtHomeAchievementsSliceDefaultPrimaryPublicationsItem,
+			AtHomeAchievementsSliceDefaultPrimary,
+			AtHomeAchievementsSliceVariation,
+			AtHomeAchievementsSliceDefault,
+			AtHomeAchievementsSlice,
+			AtHomeReposSliceDefaultPrimaryReposItem,
+			AtHomeReposSliceDefaultPrimaryPackagesItem,
+			AtHomeReposSliceDefaultPrimary,
+			AtHomeReposSliceVariation,
+			AtHomeReposSliceDefault,
+			AtHomeReposSlice,
+			AtHomeTeamSliceDefaultPrimaryRolesItem,
+			AtHomeTeamSliceDefaultPrimaryFacultyItem,
+			AtHomeTeamSliceDefaultPrimaryCoLeadersItem,
+			AtHomeTeamSliceDefaultPrimaryMembersItem,
+			AtHomeTeamSliceDefaultPrimaryContactEmailsItem,
+			AtHomeTeamSliceDefaultPrimary,
+			AtHomeTeamSliceVariation,
+			AtHomeTeamSliceDefault,
+			AtHomeTeamSlice,
 			AwardDocument,
 			AwardDocumentData,
 			AwardDocumentDataSlicesSlice,

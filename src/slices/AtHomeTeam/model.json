@@ -1,0 +1,211 @@
+{
+  "id": "at_home_team",
+  "type": "SharedSlice",
+  "name": "AtHomeTeam",
+  "description": "Team roles, faculty, co-leader and members by area",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Team roles, faculty, co-leader and members by area",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          }
+        },
+        "roles": {
+          "type": "Group",
+          "config": {
+            "label": "Key roles",
+            "repeat": true,
+            "fields": {
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Role label",
+                  "placeholder": ""
+                }
+              },
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Name",
+                  "placeholder": ""
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Profile link",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "select": null
+                }
+              },
+              "email": {
+                "type": "Text",
+                "config": {
+                  "label": "Email",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        },
+        "faculty_title": {
+          "type": "Text",
+          "config": {
+            "label": "Faculty title",
+            "placeholder": ""
+          }
+        },
+        "faculty": {
+          "type": "Group",
+          "config": {
+            "label": "Faculty",
+            "repeat": true,
+            "fields": {
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Name",
+                  "placeholder": ""
+                }
+              },
+              "role": {
+                "type": "Text",
+                "config": {
+                  "label": "Role",
+                  "placeholder": ""
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Profile link",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "select": null
+                }
+              }
+            }
+          }
+        },
+        "co_leader_title": {
+          "type": "Text",
+          "config": {
+            "label": "Co-leader title",
+            "placeholder": ""
+          }
+        },
+        "co_leaders": {
+          "type": "Group",
+          "config": {
+            "label": "Co-leaders",
+            "repeat": true,
+            "fields": {
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Name",
+                  "placeholder": ""
+                }
+              },
+              "role": {
+                "type": "Text",
+                "config": {
+                  "label": "Role",
+                  "placeholder": ""
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Profile link",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "select": null
+                }
+              }
+            }
+          }
+        },
+        "members_title": {
+          "type": "Text",
+          "config": {
+            "label": "Members title",
+            "placeholder": ""
+          }
+        },
+        "members": {
+          "type": "Group",
+          "config": {
+            "label": "Members",
+            "repeat": true,
+            "fields": {
+              "area": {
+                "type": "Text",
+                "config": {
+                  "label": "Area (members are grouped by it)",
+                  "placeholder": ""
+                }
+              },
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Name",
+                  "placeholder": ""
+                }
+              },
+              "role": {
+                "type": "Text",
+                "config": {
+                  "label": "Role",
+                  "placeholder": ""
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Profile link",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "select": null
+                }
+              }
+            }
+          }
+        },
+        "contact_label": {
+          "type": "Text",
+          "config": {
+            "label": "Contact label",
+            "placeholder": ""
+          }
+        },
+        "contact_emails": {
+          "type": "Group",
+          "config": {
+            "label": "Contact emails",
+            "repeat": true,
+            "fields": {
+              "email": {
+                "type": "Text",
+                "config": {
+                  "label": "Email",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
